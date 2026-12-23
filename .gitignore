@@ -23,3 +23,5 @@ tmp-assets
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
