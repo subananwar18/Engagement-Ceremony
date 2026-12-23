@@ -23,6 +23,22 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        var start = function (event) {
+          var target = event.target;
+          if (target && target.closest && target.closest('[data-song-control]')) return;
+          var audio = document.getElementById('invitation-audio');
+          if (!audio || !audio.paused) return;
+          audio.muted = false;
+          var attempt = audio.play();
+          if (attempt && attempt.catch) attempt.catch(function () {});
+        };
+        ['touchend', 'pointerup', 'click'].forEach(function (name) {
+          document.addEventListener(name, start, { capture: true, passive: true });
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
