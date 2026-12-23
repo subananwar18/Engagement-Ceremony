@@ -30,7 +30,7 @@ export const invitation = {
     bride: {
       name: 'MARYAM KHAN',
       scriptName: 'Maryam Khan',
-      lineage: 'Daughter of Ibrahim Aarzoo Khan & Nilopher Jahan',
+      lineage: 'Daughter of Ibrahim Khan Arzoo & Nilopher Jahan',
     },
     withLabel: 'WITH',
     groom: {
