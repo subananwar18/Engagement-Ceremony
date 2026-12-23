@@ -22,21 +22,34 @@
     <title>Two Hearts, One Promise — Maryam & Suban</title>
   </head>
   <body>
+    <audio id="invitation-audio" autoplay loop playsinline preload="auto">
+      <source src="/audio/invitation.m4a" type="audio/mp4" />
+      <source src="/audio/invitation.mp3" type="audio/mpeg" />
+    </audio>
     <div id="root"></div>
     <script>
       (function () {
-        var start = function (event) {
-          var target = event.target;
-          if (target && target.closest && target.closest('[data-song-control]')) return;
-          var audio = document.getElementById('invitation-audio');
-          if (!audio || !audio.paused) return;
-          audio.muted = false;
+        var audio = document.getElementById('invitation-audio');
+        if (!audio) return;
+        audio.volume = 0.85;
+        audio.muted = false;
+        var tries = 0;
+        var start = function () {
+          if (!audio.paused) return;
           var attempt = audio.play();
           if (attempt && attempt.catch) attempt.catch(function () {});
         };
-        ['touchend', 'pointerup', 'click'].forEach(function (name) {
-          document.addEventListener(name, start, { capture: true, passive: true });
-        });
+        start();
+        audio.addEventListener('canplay', start);
+        audio.addEventListener('loadeddata', start);
+        var timer = setInterval(function () {
+          tries += 1;
+          if (!audio.paused || tries > 24) {
+            clearInterval(timer);
+            return;
+          }
+          start();
+        }, 400);
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
