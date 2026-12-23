@@ -4,11 +4,8 @@ import { FamilySection } from './components/sections/FamilySection'
 import { FinaleSection } from './components/sections/FinaleSection'
 import { HeroSection } from './components/sections/HeroSection'
 import { SongPlayer } from './components/SongPlayer'
-import { useAutoScroll } from './hooks/useAutoScroll'
 
 export default function App() {
-  useAutoScroll()
-
   return (
     <>
       <a
