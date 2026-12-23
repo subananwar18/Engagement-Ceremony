@@ -12,13 +12,17 @@ export function SongPlayer() {
 
     audio.loop = true
     audio.volume = 0.85
+    audio.muted = false
 
     const start = () => {
       if (!audio.paused) return
-      audio.play().catch(() => undefined)
+      const attempt = audio.play()
+      if (attempt) attempt.catch(() => undefined)
     }
 
     start()
+    audio.addEventListener('canplay', start)
+    audio.addEventListener('loadeddata', start)
 
     const unlock = () => start()
     window.addEventListener('pointerdown', unlock)
@@ -26,6 +30,8 @@ export function SongPlayer() {
     window.addEventListener('touchstart', unlock, { passive: true })
 
     return () => {
+      audio.removeEventListener('canplay', start)
+      audio.removeEventListener('loadeddata', start)
       window.removeEventListener('pointerdown', unlock)
       window.removeEventListener('keydown', unlock)
       window.removeEventListener('touchstart', unlock)
@@ -51,7 +57,7 @@ export function SongPlayer() {
 
   return (
     <div data-auto-scroll-ignore className="fixed right-4 bottom-4 z-40">
-      <audio ref={audioRef} src={AUDIO_SRC} preload="auto" loop />
+      <audio ref={audioRef} src={AUDIO_SRC} preload="auto" autoPlay loop playsInline />
       <button
         type="button"
         onClick={toggleMute}
